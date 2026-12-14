@@ -7,6 +7,10 @@ A Python-based face identification project with a Flask web dashboard, image-bas
 **Language:** Python 3.10  
 **Project Status:** Academic / Experimental Project
 
+## Dashboard Preview
+
+![FaceID Dashboard](docs/screenshots/dashboard.webp)
+
 ## Features
 
 - Face detection using MTCNN.
@@ -233,7 +237,7 @@ This project includes work adapted from the upstream project acknowledged in [CR
 
 **Developed by Vineet Yadav**
 
-## Dashboard Preview
 
-![FaceID Dashboard](docs/screenshots/dashboard.webp)
+
+
 
