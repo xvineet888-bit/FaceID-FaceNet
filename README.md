@@ -232,3 +232,8 @@ This project includes work adapted from the upstream project acknowledged in [CR
 ---
 
 **Developed by Vineet Yadav**
+
+## Dashboard Preview
+
+![FaceID Dashboard](docs/screenshots/dashboard.webp)
+
