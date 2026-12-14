@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FaceID • Recognition Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='premium.css') }}">
+<style>
+.dashboard-page .stat-head svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dashboard-page .stat-head span{display:flex;align-items:center}
+.dashboard-page .camera-view{background:radial-gradient(ellipse at center,#302346,transparent 65%),linear-gradient(#ffffff04 1px,transparent 1px),linear-gradient(90deg,#ffffff04 1px,transparent 1px),#0b0a13;background-size:auto,32px 32px,32px 32px,auto}
+@media(min-width:1001px){
+.dashboard-page .main{padding-top:14px;padding-bottom:10px}
+.dashboard-page .topbar{padding:12px 20px;margin-bottom:10px}
+.dashboard-page .topbar h1{font-size:clamp(24px,2.2vw,30px);margin:4px 0 2px}
+.dashboard-page .stats{margin-bottom:10px;gap:10px}
+.dashboard-page .stat{padding:10px 15px}
+.dashboard-page .stat strong{font-size:25px;margin:3px 0 1px}
+.dashboard-page .panel{padding:12px 15px}
+.dashboard-page .panel-head{margin-bottom:9px}
+.dashboard-page .camera-view{height:clamp(180px,calc(100dvh - 370px),440px)}
+.dashboard-page .camera-controls{padding-top:10px}
+.dashboard-page .result-icon{margin-top:12px;width:46px;height:46px}
+.dashboard-page .result-name{margin-top:9px}
+.dashboard-page .result-panel p{min-height:0;margin:8px 0}
+.dashboard-page .result-divider{margin:12px 0}
+.dashboard-page .result-row{margin:8px 0}
+.dashboard-page .privacy{margin-top:12px;padding:10px}
+.dashboard-page footer{margin-top:9px;padding-top:7px}
+}
+@media(prefers-reduced-motion:no-preference){.dashboard-page .main{animation:dashboard-enter .28s ease-out both}@keyframes dashboard-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
+</style>
+</head>
+<body class="dashboard-page">
+<div class="shell">
+  <aside class="sidebar"><div class="brand"><div class="brand-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5 M16 3h5v5 M3 16v5h5 M21 16v5h-5 M8 10h.01 M16 10h.01 M9 15q3 3 6 0"/></svg></div><div><b>FaceID</b><small>RECOGNITION SYSTEM</small></div></div><div class="nav-label">WORKSPACE</div><a class="nav active" href="/"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg></span><span class="nav-text" style="width:auto">Overview</span></a><a class="nav" href="/#live"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h13v12H3z M16 10l5-3v10l-5-3"/></svg></span><span class="nav-text" style="width:auto">Live recognition</span></a><a class="nav" href="/image_recognition"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z M3 16l6-6 5 5 3-3 4 4 M16 7h.01"/></svg></span><span class="nav-text" style="width:auto">Image recognition</span></a><a class="nav" href="/persons"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span><span class="nav-text" style="width:auto">Registered persons</span></a><a class="nav" href="/history"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9 M12 7v5l3 2 M21 3v6h-6"/></svg></span><span class="nav-text" style="width:auto">Recognition history</span></a><a class="nav" href="/analytics"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10 M10 20V4 M16 20v-7 M22 20H2"/></svg></span><span class="nav-text" style="width:auto">Analytics</span></a><a class="nav" href="/evaluation"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5h16v14z M7 13l3 3 7-8"/></svg></span><span class="nav-text" style="width:auto">Model evaluation</span></a> <a class="nav" href="/lfw-evaluation"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z M8 8h8 M8 12h8 M8 16h5"/></svg></span><span class="nav-text" style="width:auto">LFW Evaluation</span></a>
+<a class="nav" href="/lfw-demo"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z M10 8l6 4-6 4z"/></svg></span><span class="nav-text" style="width:auto">Research Demo</span></a>  <a class="nav" href="/model-comparison"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9h4v11 M10 20V4h4v16 M16 20V13h4v7"/></svg></span><span class="nav-text" style="width:auto">Model Comparison</span></a><a class="nav" href="/system-management"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2 M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8"/></svg></span><span class="nav-text" style="width:auto">System Management</span></a><div class="side-note"><div class="pulse"></div><div><b>Local processing</b><small>All recognition tools are available from this menu.</small></div></div><div class="side-bottom">FACE RECOGNITION<br><span>Local dashboard · v5.0</span></div></aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">WORKSPACE / OVERVIEW</div><h1>Recognition dashboard</h1><p>Monitor your live face identification system.</p></div><div class="top-pill"><i></i> LOCAL SYSTEM</div></header>
+    <section class="stats">
+      <article class="stat"><div class="stat-head">SYSTEM STATUS <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span></div><strong id="systemState">Offline</strong><small id="systemHint">Camera is stopped</small></article>
+      <article class="stat"><div class="stat-head">REGISTERED IDENTITIES <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span></div><strong id="identityCount">—</strong><small>Unique labels in your dataset</small></article>
+      <article class="stat"><div class="stat-head">FACES IN CURRENT FRAME <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5 M16 3h5v5 M3 16v5h5 M21 16v5h-5 M9 12h6 M12 9v6"/></svg></span></div><strong id="faceCount">0</strong><small>Updated live while camera runs</small></article>
+    </section>
+    <section class="content-grid" id="live">
+      <article class="panel camera-panel">
+        <div class="panel-head"><div><div class="eyebrow">LIVE MONITOR</div><h2>Camera feed</h2></div><div class="live-tag" id="liveTag"><i></i> OFFLINE</div></div>
+        <div class="camera-view"><img id="videoFeed" alt="Live webcam feed"><div class="placeholder" id="placeholder"><div class="camera-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h13v12H3z M16 10l5-3v10l-5-3"/></svg></div><b>Camera is not active</b><span>Start recognition to display your webcam feed here.</span></div><div class="camera-overlay">CAM 01 <span>LOCAL FEED</span></div></div>
+        <div class="camera-controls"><div><b id="recognitionText">Waiting to start</b><small id="updatedAt">No live frame yet</small></div><div class="buttons"><button class="btn stop" id="stopBtn" disabled>Stop camera</button><button class="btn primary" id="startBtn">Start recognition <span>→</span></button></div></div>
+      </article>
+      <article class="panel result-panel">
+        <div class="eyebrow">IDENTIFICATION</div><h2>Latest result</h2>
+        <div class="result-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M4 21v-2a8 8 0 0 1 16 0v2"/></svg></div><div class="result-name" id="latestName">Waiting</div><p id="resultDescription">The latest detected identity will appear here.</p>
+        <div class="result-divider"></div><div class="result-row"><span>Faces detected</span><b id="resultFaces">0</b></div><div class="result-row"><span>Last frame</span><b id="resultTime">—</b></div>
+        <div class="privacy"><span>盾</span><div><b>Privacy-first processing</b><small>Recognition runs locally using your existing Python model.</small></div></div>
+      </article>
+    </section>
+    <footer>FaceID Dashboard <span>Built on your existing Python recognition pipeline</span></footer>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+<script src="{{ url_for('static', filename='premium.js') }}" defer></script>
+</body></html>
